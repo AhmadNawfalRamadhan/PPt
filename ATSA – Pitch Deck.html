@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATSA – Pitch Deck</title>
+<meta name="claude:search" content="Pitch deck 8 slide untuk ATSA (AI Trash Sorting Assistant), aplikasi pemilah sampah berbasis foto. Gaya editorial organik dengan kertas krem, huruf serif, hijau hutan, dan terakota, transisi lingkaran halus. Mirip majalah. Presentasi 3–5 menit dengan catatan pembicara.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3eee2;--paper:#fbf8f0;--ink:#16301f;--muted:#5b6c5f;--acc:#2f7d4f;--onacc:#fff;--hl:#cf5f38;--line:#ddd3b9;--leaf:#8fbf74;--blob1:#bfdcae;--blob2:#f1c9a8;--sh:#16301f1f;--ease:cubic-bezier(.22,1,.36,1);--serif:'Fraunces',Georgia,'Times New Roman',serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f17;--paper:#18291f;--ink:#f1ecdc;--muted:#a7b9aa;--acc:#8fd19e;--onacc:#0f2a1a;--hl:#f09a70;--line:#2b4234;--leaf:#5f9a6a;--blob1:#1f4a33;--blob2:#4a3022;--sh:#0008;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1f17;--paper:#18291f;--ink:#f1ecdc;--muted:#a7b9aa;--acc:#8fd19e;--onacc:#0f2a1a;--hl:#f09a70;--line:#2b4234;--leaf:#5f9a6a;--blob1:#1f4a33;--blob2:#4a3022;--sh:#0008}
+.dk{--bg:#123122;--paper:#ffffff12;--ink:#f4efde;--muted:#b4c9b8;--acc:#b6e08e;--onacc:#10301d;--hl:#f4a77c;--line:#ffffff26;--leaf:#4f9a6b;--blob1:#1d5a3a;--blob2:#5a3a26;--sh:#0006}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'DM Sans','Segoe UI',system-ui,sans-serif;overflow:hidden}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{height:100%;display:grid;place-items:center}
+.stage{container-type:size;width:min(100vw,calc((100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*16/9));aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);transition:color .6s,background .6s}
+.stage[data-dk="1"]{--ink:#f4efde;--muted:#b4c9b8;--line:#ffffff30;--acc:#b6e08e}
+.slide{position:absolute;inset:0;padding:8cqw 7cqw 8cqw;display:flex;flex-direction:column;justify-content:center;gap:2.2cqw;visibility:hidden;background:var(--bg);color:var(--ink);overflow:hidden}
+.slide.on{visibility:visible;z-index:2}.slide.prev{z-index:1}
+/* latar organik */
+.bl{position:absolute;inset:0;z-index:0;pointer-events:none}
+.bl i{position:absolute;filter:blur(5cqw);opacity:.8;animation:morph 14s ease-in-out infinite alternate}
+.bl i:nth-child(1){width:44cqw;height:40cqw;right:-9cqw;top:-12cqw;background:var(--blob1)}
+.bl i:nth-child(2){width:34cqw;height:30cqw;left:-8cqw;bottom:-12cqw;background:var(--blob2);animation-duration:18s;animation-direction:alternate-reverse}
+@keyframes morph{0%{border-radius:60% 40% 55% 45%/50% 60% 40% 50%;transform:translate(0,0) rotate(0)}100%{border-radius:42% 58% 38% 62%/58% 42% 58% 42%;transform:translate(3cqw,2cqw) rotate(18deg)}}
+.bl svg{position:absolute;color:var(--leaf);opacity:.22;animation:sway 9s ease-in-out infinite alternate;transform-origin:50% 100%}
+.bl svg.l1{width:20cqw;right:3cqw;bottom:-2cqw}
+.bl svg.l2{width:11cqw;right:20cqw;bottom:-3cqw;animation-delay:-3s;opacity:.15}
+@keyframes sway{to{transform:rotate(7deg) translateY(-.8cqw)}}
+.slide>*:not(.bl){position:relative;z-index:1}
+/* anim masuk */
+.a{opacity:0;transform:translateY(2.6cqw);filter:blur(5px);transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter 1s var(--ease)}
+.on .a{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i)*75ms + 520ms)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .02em .14em;margin:-.1em -.02em -.14em}
+.w>span{display:inline-block;transform:translateY(115%);transition:transform 1.2s var(--ease)}
+.on .w>span{transform:none;transition-delay:calc(var(--i)*75ms + 480ms)}
+.tag{font-family:var(--serif);font-style:italic;font-size:1.9cqw;color:var(--hl);display:flex;align-items:center;gap:1cqw}
+.tag::before{content:"";width:4cqw;height:.18cqw;background:var(--hl);border-radius:9px}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;font-variation-settings:'opsz' 144}
+h1{font-size:7cqw;line-height:1.02}
+h2{font-size:4.8cqw;line-height:1.08}
+em{font-style:italic;font-weight:400;color:var(--hl);position:relative}
+em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.07em;background:currentColor;opacity:.4;border-radius:9px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) 1.5s}
+.on em::after{transform:scaleX(1)}
+p{font-size:2cqw;line-height:1.55;color:var(--muted)}p b{color:var(--ink)}
+.grid{display:grid;gap:2cqw}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.05fr 1fr}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:2.4cqw;padding:2.2cqw;box-shadow:0 1.4cqw 3cqw -1.2cqw var(--sh);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.dk .card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card:hover{transform:translateY(-.7cqw);box-shadow:0 2.4cqw 4cqw -1.2cqw var(--sh)}
+.card.hot{background:var(--acc);color:var(--onacc);border-color:transparent}
+.card.hot p,.card.hot h3,.card.hot .big{color:var(--onacc)}
+.card h3{font-family:var(--serif);font-size:2.3cqw;font-weight:600;margin-bottom:.6cqw;line-height:1.15}
+.card p{font-size:1.6cqw}
+.big{font-family:var(--serif);font-weight:600;font-size:7cqw;line-height:1;color:var(--acc);letter-spacing:-.03em}
+.huge{font-size:12.5cqw}
+.ico{width:5.6cqw;height:5.6cqw;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:2.8cqw;margin-bottom:1.1cqw;animation:bob 5s ease-in-out infinite}
+.hot .ico{background:#ffffff30;border-color:transparent}
+@keyframes bob{50%{transform:translateY(-.6cqw)}}
+.flow{display:flex;align-items:stretch;gap:1.2cqw}.flow .card{flex:1;text-align:center}.flow .ico{margin-inline:auto}
+.ar{align-self:center;font-size:3cqw;color:var(--hl);animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(.8cqw)}}
+.pill{display:inline-block;padding:.6cqw 1.7cqw;border-radius:99cqw;border:1px solid var(--line);font-size:1.6cqw;font-weight:500;margin:.3cqw .5cqw .3cqw 0}
+.pill.l{background:var(--acc);color:var(--onacc);border-color:transparent}
+.bar{height:1.3cqw;border-radius:99cqw;background:var(--line);overflow:hidden;margin-top:.7cqw}
+.bar i{display:block;height:100%;width:0;border-radius:99cqw;background:linear-gradient(90deg,var(--leaf),var(--acc));transition:width 2s var(--ease) 1.3s}
+.on .bar i{width:var(--w)}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:1.7cqw;color:var(--ink);font-weight:500}.row span:last-child{font-family:var(--serif);font-size:2.4cqw;color:var(--acc);font-weight:600}
+.arch{display:flex;gap:1cqw;align-items:center}
+.arch .card{flex:1;text-align:center;padding:2cqw 1cqw}.arch .card b{display:block;font-family:var(--serif);font-size:2.1cqw;font-weight:600;margin-bottom:.4cqw}.arch .card span{font-size:1.4cqw;color:var(--muted)}.arch .card.hot span{color:var(--onacc)}
+/* brutal editorial */
+.gn{position:absolute;right:2cqw;top:-2cqw;font-family:var(--serif);font-weight:600;font-size:36cqw;line-height:1;color:transparent;-webkit-text-stroke:.14cqw var(--line);letter-spacing:-.05em;transform:translateX(6cqw);opacity:0;transition:transform 1.8s var(--ease) .4s,opacity 1.8s .4s}
+.on .gn{transform:none;opacity:1}
+.gn,.cover .gn{display:none}
+.mq{display:none}
+.mq div{display:inline-block;animation:mqm 44s linear infinite;font-family:var(--serif);font-style:italic;font-size:8cqw;line-height:1;color:transparent;-webkit-text-stroke:.1cqw var(--line)}
+@keyframes mqm{to{transform:translateX(-50%)}}
+
+.slide.cover{padding:6.5cqw 7cqw;gap:1.8cqw}
+.mega{font-family:var(--serif);font-weight:600;font-size:15cqw;line-height:.9;letter-spacing:-.05em;font-variation-settings:'opsz' 144;overflow:hidden;padding:.04em .05em .14em;margin:-.04em -.05em -.14em;align-self:flex-start}
+.mega .lt{display:inline-block;transform:translateY(112%) rotate(7deg);transform-origin:left bottom;transition:transform 1.5s var(--ease);transition-delay:calc(var(--j)*120ms + 350ms)}
+.on .mega .lt{transform:none}
+.cover .sub{font-family:var(--serif);font-size:2.6cqw;max-width:56cqw;line-height:1.3}
+.cover .sub em::after{display:none}
+.slide>div.badge{position:absolute;right:7cqw;top:50%;width:19cqw;height:19cqw;margin-top:-8cqw;color:var(--ink)}
+.badge svg.spin{width:100%;height:100%;display:block;animation:spin 26s linear infinite}
+.badge .ct{position:absolute;left:32%;top:28%;width:36%;color:var(--hl)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.start{font-family:var(--serif);font-size:2.2cqw;font-weight:600;padding:1.1cqw 2.6cqw;border-radius:99cqw;border:0;background:var(--hl);color:#241107;cursor:pointer;transition:transform .5s var(--ease);animation:pulse 2.6s ease-in-out infinite}
+.start:hover{transform:scale(1.06) rotate(-1.5deg)}
+@keyframes pulse{50%{box-shadow:0 0 0 1.2cqw #f4a77c33}}
+.hint{margin-left:1.6cqw;font-style:italic;font-family:var(--serif);color:var(--muted);font-size:1.7cqw}
+.sw{position:absolute;inset:0;background:var(--blob1);z-index:1;display:none;clip-path:circle(0%)}
+/* header & hud */
+.hdr{position:absolute;top:2.4cqw;left:3.4cqw;right:3cqw;display:flex;align-items:center;gap:1.4cqw;z-index:22;font-size:1.5cqw}
+.hdr b{font-family:var(--serif);font-size:2cqw;font-weight:600;letter-spacing:.04em}
+.hdr .sp{flex:1;height:1px;background:var(--line)}
+.cnt{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.6cqw;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:.7cqw;opacity:.32;transition:opacity .4s}.tools:hover{opacity:1}
+.tools button,.hud button{width:3.4cqw;height:3.4cqw;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:1.4cqw;cursor:pointer;display:grid;place-items:center;transition:.3s var(--ease)}
+.tools button:hover,.hud button:hover{background:var(--acc);color:var(--onacc);border-color:transparent;transform:scale(1.08)}
+.hud{position:absolute;right:3cqw;bottom:2.2cqw;display:flex;gap:.8cqw;z-index:22}
+.prog{position:absolute;left:0;right:0;bottom:0;height:.8cqw;background:var(--line);z-index:23}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--acc));transition:width 1.1s var(--ease)}
+.notes{position:absolute;left:3cqw;right:3cqw;bottom:6.5cqw;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:2cqw;box-shadow:0 2cqw 5cqw -1cqw var(--sh);padding:1.6cqw 2.2cqw;z-index:24;opacity:0;transform:translateY(2cqw);pointer-events:none;transition:.6s var(--ease)}
+.notes.show{opacity:1;transform:none}.notes p{color:var(--ink);font-size:1.7cqw}
+.notes small{font-family:var(--serif);font-style:italic;color:var(--hl);font-size:1.5cqw}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="stage" id="stage" data-dk="1">
+<svg width="0" height="0" style="position:absolute"><symbol id="leaf" viewBox="0 0 100 120"><path fill="currentColor" d="M50 4C86 30 92 74 50 116 8 74 14 30 50 4Z"/><path d="M50 22V116M50 60L30 44M50 76L72 58M50 92L34 80" stroke="var(--bg)" stroke-width="2.2" fill="none" opacity=".6"/></symbol></svg>
+
+<section class="slide dk cover on" data-n="Layar pembuka. Tunggu audiens siap, lalu klik Mulai atau tekan Spasi.">
+  <div class="badge a"><svg class="spin" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="Fraunces,Georgia,serif" font-style="italic" font-size="15.5" letter-spacing="2.5" fill="currentColor"><textPath href="#cp">foto ✦ kenali ✦ pilah ✦ foto ✦ kenali ✦ pilah ✦</textPath></text></svg><svg class="ct" viewBox="0 0 100 120"><use href="#leaf"/></svg></div>
+  <div class="tag a">Pitch Deck</div>
+  <div class="mega" aria-label="ATSA"><span class="lt" style="--j:0">A</span><span class="lt" style="--j:1">T</span><span class="lt" style="--j:2">S</span><span class="lt" style="--j:3;color:var(--hl);font-style:italic;font-weight:400">A</span></div>
+  <div class="sub a">AI Trash Sorting Assistant — <em>pemilah sampah berbasis foto.</em></div>
+  <div class="a"><button class="start" id="start">Mulai presentasi →</button><span class="hint">atau tekan Spasi</span></div>
+</section>
+
+<section class="slide dk" data-n="Sapa audiens. Kenalkan ATSA: aplikasi yang membuat orang tahu cara membuang sampah hanya dari satu foto. Sebutkan nama tim.">
+  <div class="tag a">AI Trash Sorting Assistant</div>
+  <h1>Satu foto, <em>tahu harus dibuang</em> ke mana.</h1>
+  <p class="a" style="font-size:2.4cqw;max-width:60cqw">ATSA — pemilah sampah berbasis foto dengan computer vision.</p>
+  <div class="a"><span class="pill l">Foto</span><span class="pill">Kenali</span><span class="pill">Pilah</span></div>
+</section>
+
+<section class="slide" data-n="Masalahnya: orang ingin memilah tapi bingung. Sampah organik sekitar 60% dari sampah rumah tangga, tapi sering tercampur dengan plastik, kaca, dan baterai. Akibatnya daur ulang gagal dan sampah menumpuk.">
+  <div class="tag a">Masalah</div>
+  <h2>Banyak orang mau memilah, <em>tapi tidak tahu caranya.</em></h2>
+  <div class="grid g3">
+    <div class="card hot a"><div class="big huge"><span class="cu" data-to="60" data-d="0" data-s="%">60%</span></div><p style="margin-top:.8cqw;font-weight:500">sampah rumah tangga di Indonesia adalah organik, sering tercampur plastik.</p></div>
+    <div class="card a"><div class="ico">❓</div><h3>Bingung kategori</h3><p>Botol kaca, kaleng, kertas berminyak, baterai: masuk tempat sampah yang mana?</p></div>
+    <div class="card a"><div class="ico">⚠️</div><h3>Salah buang</h3><p>Baterai bekas bisa mencemari air dan tanah. Sampah campur gagal didaur ulang.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-n="Solusinya ATSA. Pengguna cukup foto sampah, AI mengenali jenisnya, lalu aplikasi memberi tahu tempat sampah yang tepat dan cara mengelolanya. Tanpa login, jadi langsung bisa dipakai.">
+  <div class="tag a">Solusi</div>
+  <h2>Foto sampahnya, <em>biar AI yang pilah.</em></h2>
+  <div class="flow a">
+    <div class="card"><div class="ico">📷</div><h3>Foto</h3><p>Dari kamera atau galeri</p></div><div class="ar">→</div>
+    <div class="card hot"><div class="ico">🤖</div><h3>AI mengenali</h3><p>Kategori + tingkat keyakinan</p></div><div class="ar">→</div>
+    <div class="card"><div class="ico">🗑️</div><h3>Tahu tempatnya</h3><p>Tempat sampah + langkah memilah</p></div>
+  </div>
+  <p class="a"><b>Tanpa login</b> — langsung pakai, riwayat tersimpan per perangkat.</p>
+</section>
+
+<section class="slide" data-n="Jelaskan fitur utama. Tekankan deteksi bukan sampah supaya orang atau hewan tidak salah dihitung, dan gamifikasi supaya pengguna rutin memilah. Sebut bahwa ada mode demo untuk presentasi.">
+  <div class="tag a">Fitur</div>
+  <h2>Lebih dari sekadar <em>klasifikasi.</em></h2>
+  <div class="grid g4">
+    <div class="card hot a"><div class="ico">♻️</div><h3>7 kelas</h3><p>Organik, plastik, kertas, kaca, logam, B3, bukan sampah.</p></div>
+    <div class="card a"><div class="ico">🛡️</div><h3>Deteksi “bukan sampah”</h3><p>Foto orang atau hewan tidak dihitung.</p></div>
+    <div class="card a"><div class="ico">📖</div><h3>Panduan 6 kategori</h3><p>Contoh, langkah memilah, dan hal yang dihindari.</p></div>
+    <div class="card a"><div class="ico">🏆</div><h3>Poin, level, streak</h3><p>Riwayat yang memotivasi kebiasaan baik.</p></div>
+  </div>
+  <p class="a">Tema gelap · PWA · responsif · 10 layar dari Beranda sampai Profil.</p>
+</section>
+
+<section class="slide dk" data-n="Ini bagian bukti. Akurasi 90,71% pada 1.723 gambar uji dengan TTA 5 crop. Poin kuat: setelah menambah data RealWaste, akurasi foto sampah asli TPA naik dari 50% ke 89,34%. Inferensi cepat, sekitar 26 ms per gambar di CPU, jadi tidak perlu GPU.">
+  <div class="tag a">Teknologi AI</div>
+  <h2>Akurat dan <em>ringan di CPU.</em></h2>
+  <div class="grid g2" style="align-items:stretch">
+    <div class="card hot a"><div class="big huge"><span class="cu" data-to="90.71" data-d="2" data-s="%">90,71%</span></div><p style="margin-top:.8cqw;font-weight:500">akurasi pada 1.723 gambar uji (7 kelas), dilatih dari 13.819 gambar. MobileNetV3-Small + ONNX Runtime. ⚡ ±26 ms per gambar di CPU.</p></div>
+    <div class="card a"><h3>Foto sampah asli TPA (RealWaste)</h3>
+      <div class="row" style="margin-top:1.4cqw"><span>Sebelum tambah data</span><span class="cu" data-to="50" data-d="2" data-s="%">50,00%</span></div><div class="bar"><i style="--w:50%;filter:grayscale(1) opacity(.7)"></i></div>
+      <div class="row" style="margin-top:1.8cqw"><span>Sesudah</span><span class="cu" data-to="89.34" data-d="2" data-s="%">89,34%</span></div><div class="bar"><i style="--w:89.34%"></i></div>
+      <p style="margin-top:1.6cqw">Tahan terhadap sampah berserakan dan bercampur.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-n="Arsitektur singkat saja. Frontend Vite, backend FastAPI, model ONNX, database PostgreSQL. Sudah siap deploy dengan Docker Compose dan Render. Tidak perlu terlalu teknis.">
+  <div class="tag a">Arsitektur</div>
+  <h2>Siap dipakai dan <em>siap deploy.</em></h2>
+  <div class="arch a">
+    <div class="card"><b>Frontend</b><span>Vite + JavaScript</span></div><span class="ar">→</span>
+    <div class="card"><b>Backend</b><span>FastAPI · /api/classify</span></div><span class="ar">→</span>
+    <div class="card hot"><b>Model AI</b><span>MobileNetV3 · ONNX</span></div><span class="ar">→</span>
+    <div class="card"><b>Database</b><span>PostgreSQL · Alembic</span></div>
+  </div>
+  <p class="a">Validasi gambar, rate limit, CORS, Docker Compose, dan blueprint Render sudah tersedia.</p>
+</section>
+
+<section class="slide" data-n="Dampak dan target pengguna: rumah tangga, sekolah, kampus, komunitas bank sampah. Hubungkan dengan edukasi dan kebiasaan memilah. Jangan klaim angka yang belum diukur.">
+  <div class="tag a">Dampak</div>
+  <h2>Kebiasaan kecil, <em>dampak untuk bumi.</em></h2>
+  <div class="grid g3">
+    <div class="card a"><div class="ico">🏠</div><h3>Rumah tangga</h3><p>Memilah dari sumbernya, tanpa harus hafal aturan.</p></div>
+    <div class="card hot a"><div class="ico">🎓</div><h3>Sekolah & kampus</h3><p>Alat edukasi pemilahan yang interaktif dan seru.</p></div>
+    <div class="card a"><div class="ico">🤝</div><h3>Bank sampah & komunitas</h3><p>Membantu warga menyetor sampah yang sudah terpilah.</p></div>
+  </div>
+</section>
+
+<section class="slide dk" data-n="Tutup dengan ajakan. Demo langsung: buka aplikasi dan coba mode demo ?demo=plastik. Ucapkan terima kasih dan buka sesi tanya jawab.">
+  <div class="tag a">Penutup</div>
+  <h1>Mulai memilah <em>dari satu foto.</em></h1>
+  <p class="a" style="font-size:2.4cqw">Coba demo langsung · Terima kasih 🌱</p>
+  <div class="a"><span class="pill l">ATSA</span><span class="pill">salebu177@gmail.com</span></div>
+</section>
+
+<div class="sw" id="sw"></div>
+<div class="hdr"><b>ATSA</b><span class="sp"></span><span class="cnt" id="cnt"></span><div class="tools"><button id="nts" title="Catatan (N)">✎</button><button id="fs" title="Layar penuh (F)">⛶</button></div></div>
+<div class="notes" id="notes"><small>Catatan pembicara</small><p id="ntext"></p></div>
+<div class="hud"><button id="prev">←</button><button id="next">→</button></div>
+<div class="prog"><i id="bar"></i></div>
+</div></div>
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),i=0,tk=0,busy=false,nt=document.getElementById('notes'),raf=[],stage=document.getElementById('stage');
+var leaf='<svg class="l1" viewBox="0 0 100 120"><use href="#leaf"/></svg><svg class="l2" viewBox="0 0 100 120"><use href="#leaf"/></svg>';
+function words(el,k){(function w(n){[].slice.call(n.childNodes).forEach(function(c){
+  if(c.nodeType===3){var f=document.createDocumentFragment();
+    c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;
+      if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '))}
+      else{var o=document.createElement('span');o.className='w';var q=document.createElement('span');q.textContent=t;q.style.setProperty('--i',k.n++);o.appendChild(q);f.appendChild(o)}});
+    c.replaceWith(f)}
+  else if(c.nodeType===1&&c.tagName!=='BR')w(c)})})(el)}
+s.forEach(function(sl){
+  var b=document.createElement('div');b.className='bl';b.innerHTML='<i></i><i></i><b class="gn">'+('0'+s.indexOf(sl)).slice(-2)+'</b><div class="mq"><div>'+'foto ✦ kenali ✦ pilah ✦ '.repeat(8)+'</div></div>'+leaf;sl.insertBefore(b,sl.firstChild);
+  var k={n:0};[].slice.call(sl.querySelectorAll('.a,h1,h2')).forEach(function(e){
+    if(e.tagName==='H1'||e.tagName==='H2')words(e,k);else e.style.setProperty('--i',k.n++)})});
+function fmt(v,d){return v.toFixed(d).replace('.',',')}
+function count(sl){raf.forEach(cancelAnimationFrame);raf=[];
+  [].slice.call(sl.querySelectorAll('.cu')).forEach(function(el){
+    var to=parseFloat(el.dataset.to),d=parseInt(el.dataset.d,10),suf=el.dataset.s||'',t0=null;el.textContent=fmt(0,d)+suf;
+    function st(x){if(t0===null)t0=x;var p=Math.min(1,Math.max(0,(x-t0-1000)/1900)),e=1-Math.pow(1-p,4);el.textContent=fmt(to*e,d)+suf;if(p<1)raf.push(requestAnimationFrame(st))}
+    raf.push(requestAnimationFrame(st))})}
+function meta(){var cur=s[i];
+  document.getElementById('bar').style.width=((i+1)/s.length*100)+'%';
+  document.getElementById('cnt').textContent=('0'+(i+1)).slice(-2)+' / 0'+s.length;
+  document.getElementById('ntext').textContent=cur.dataset.n;
+  stage.dataset.dk=cur.classList.contains('dk')?'1':'0';count(cur)}
+function go(n,hash){
+  n=Math.max(0,Math.min(s.length-1,n));if(n===i)return;
+  if(!hash){try{history.replaceState(null,'','#s'+(n+1))}catch(e){}}
+  if(busy)s.forEach(function(sl){sl.getAnimations().forEach(function(a){a.finish()})});
+  var old=s[i],cur=s[n],d=n>i?1:-1,my=++tk;i=n;meta();
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(hash||reduce||!cur.animate){s.forEach(function(sl){sl.classList.remove('on','prev')});cur.classList.add('on');return}
+  busy=true;old.classList.add('prev');cur.classList.add('on');
+  var at=(d>0?'90% 92%':'10% 92%'),sw=document.getElementById('sw'),ez='cubic-bezier(.65,0,.2,1)';sw.getAnimations().forEach(function(a){a.cancel()});sw.style.display='block';sw.animate([{clipPath:'circle(0% at '+at+')'},{clipPath:'circle(150% at '+at+')'}],{duration:1000,easing:ez,fill:'forwards'});
+  cur.animate([{clipPath:'circle(0% at '+at+')'},{clipPath:'circle(150% at '+at+')'}],{duration:1050,delay:170,easing:ez,fill:'backwards'}).finished.then(function(){sw.style.display='none';
+    old.classList.remove('on','prev');if(my===tk)busy=false}).catch(function(){if(my===tk)busy=false});
+}
+function fh(){var m=/^#s(\d+)$/.exec(location.hash);var n=m?parseInt(m[1],10)-1:0;n=Math.max(0,Math.min(s.length-1,n));
+  s.forEach(function(sl){sl.classList.remove('on','prev')});i=n;s[i].classList.add('on');meta()}
+document.getElementById('next').onclick=function(){go(i+1)};
+document.getElementById('prev').onclick=function(){go(i-1)};
+document.getElementById('start').onclick=function(){go(1)};
+document.getElementById('nts').onclick=function(){nt.classList.toggle('show')};
+document.getElementById('fs').onclick=function(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener('keydown',function(e){
+  if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){go(i-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(s.length-1);
+  else if(e.key==='n'||e.key==='N')nt.classList.toggle('show');
+  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click()});
+var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+window.addEventListener('hashchange',fh);fh();
+})();
+</script>
+</body>
+</html>
